@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing — 8px grid -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="screen_margin_tablet">24dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_full">1000dp</dimen>
+    <dimen name="radius_bubble_tail">4dp</dimen>
+
+    <!-- Sizing -->
+    <dimen name="btn_height">48dp</dimen>
+    <dimen name="btn_height_lg">52dp</dimen>
+    <dimen name="input_height">48dp</dimen>
+    <dimen name="otp_size">52dp</dimen>
+    <dimen name="bottom_nav_height">64dp</dimen>
+    <dimen name="chip_height">32dp</dimen>
+    <dimen name="progress_track_height">4dp</dimen>
+    <dimen name="progress_track_thick">8dp</dimen>
+    <dimen name="badge_size">24dp</dimen>
+    <dimen name="icon_size_sm">16dp</dimen>
+    <dimen name="icon_size_md">20dp</dimen>
+    <dimen name="icon_size_lg">24dp</dimen>
+    <dimen name="icon_size_xl">32dp</dimen>
+    <dimen name="hero_icon_size">112dp</dimen>
+    <dimen name="avatar_size_sm">32dp</dimen>
+    <dimen name="avatar_size_md">40dp</dimen>
+    <dimen name="avatar_size_lg">56dp</dimen>
+    <dimen name="avatar_size_xl">80dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="stroke_width">1dp</dimen>
+</resources>

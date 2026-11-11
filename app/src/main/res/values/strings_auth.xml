@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ Splash ============ -->
+    <string name="auth_splash_badge">BRIGHTPATH LEARNING</string>
+    <string name="auth_splash_title">AI Study Mentor</string>
+    <string name="auth_splash_tagline_ask">Ask AI</string>
+    <string name="auth_splash_tagline_separator">•</string>
+    <string name="auth_splash_tagline_understand">Understand Instantly</string>
+    <string name="auth_splash_pill_tutor">24/7 AI Tutor</string>
+    <string name="auth_splash_pill_steps">Step-by-step Solutions</string>
+    <string name="auth_splash_pill_levels">Middle • High School • College</string>
+    <string name="auth_splash_status">Getting ready to learn!</string>
+    <string name="auth_splash_cotutor">AI Co-Tutor</string>
+    <string name="auth_splash_cotutor_desc">Ready to solve Math, Physics, Chemistry &amp; Coding…</string>
+    <string name="auth_splash_status_initializing">Initializing learning paths…</string>
+    <string name="auth_splash_status_optimizing">Optimizing personalized curriculum…</string>
+    <string name="auth_splash_trust">Aligned with modern curriculum standards</string>
+    <string name="auth_splash_powered">Powered by Advanced Educational AI Engine</string>
+
+    <!-- ============ Onboarding ============ -->
+    <string name="auth_onboarding_brand">BrightPath AI</string>
+    <string name="auth_onboarding_skip">Skip</string>
+    <string name="auth_onboarding_next">Next</string>
+    <string name="auth_onboarding_get_started">Get Started</string>
+    <string name="auth_onboarding_have_account">Already have an account?</string>
+    <string name="auth_onboarding_log_in">Log in now</string>
+
+    <string name="auth_slide_1_title">Ask any challenging problem, get instant AI solutions</string>
+    <string name="auth_slide_1_body">Snap a photo of Math, Physics, Chemistry problems or type any question. AI Mentor analyzes and guides you with detailed 24/7 explanations.</string>
+
+    <string name="auth_slide_2_title">Master concepts with step-by-step explanations</string>
+    <string name="auth_slide_2_body">Follow guided solutions that break every hard topic into clear steps, so you truly understand instead of memorising.</string>
+
+    <string name="auth_slide_3_title">Build a streak that keeps you motivated</string>
+    <string name="auth_slide_3_body">Daily goals, XP rewards and progress tracking turn consistent revision into a habit you never want to break.</string>
+
+    <!-- ============ Register ============ -->
+    <string name="auth_register_title">Create Student Account</string>
+    <string name="auth_register_subtitle">Join students across Vietnam &amp; beyond mastering Math, Physics &amp; Science with AI.</string>
+    <string name="auth_register_name">Full Name</string>
+    <string name="auth_register_name_hint">e.g. Nguyen Thu Ha</string>
+    <string name="auth_register_email">Email Address</string>
+    <string name="auth_register_email_hint">e.g. thuha@brightpath.edu</string>
+    <string name="auth_register_password">Password</string>
+    <string name="auth_register_password_hint">Create a strong password</string>
+    <string name="auth_register_password_min">Min. 8 characters</string>
+    <string name="auth_register_confirm_password">Confirm Password</string>
+    <string name="auth_register_confirm_password_hint">Re-enter your password</string>
+    <string name="auth_register_terms">I agree to BrightPath Terms of Service and Privacy Policy.</string>
+    <string name="auth_register_submit">Create account</string>
+    <string name="auth_register_submitting">Setting up profile…</string>
+    <string name="auth_register_social_divider">Or sign up with</string>
+    <string name="auth_register_google">Continue with Google</string>
+    <string name="auth_register_apple">Continue with Apple</string>
+    <string name="auth_register_have_account">Already have an account?</string>
+    <string name="auth_register_sign_in">Sign in</string>
+
+    <!-- ============ Login ============ -->
+    <string name="auth_login_title">Welcome back!</string>
+    <string name="auth_login_subtitle">Sign in to continue learning and keep your streak going with AI Mentor.</string>
+    <string name="auth_login_streak">5-day study streak</string>
+    <string name="auth_login_email">Email or Username</string>
+    <string name="auth_login_email_hint">student@brightpath.edu</string>
+    <string name="auth_login_password">Password</string>
+    <string name="auth_login_password_hint">••••••••••••</string>
+    <string name="auth_login_remember">Remember me</string>
+    <string name="auth_login_forgot">Forgot password?</string>
+    <string name="auth_login_submit">Sign in</string>
+    <string name="auth_login_submitting">Connecting…</string>
+    <string name="auth_login_social_divider">Or sign in with</string>
+    <string name="auth_login_google">Continue with Google</string>
+    <string name="auth_login_apple">Continue with Apple</string>
+    <string name="auth_login_no_account">Don\'t have a student account?</string>
+    <string name="auth_login_register">Register</string>
+    <string name="auth_login_trust">Secure data &amp; study privacy</string>
+
+    <!-- ============ Validation ============ -->
+    <string name="auth_error_name_required">Please enter your full name</string>
+    <string name="auth_error_email_required">Please enter your email</string>
+    <string name="auth_error_email_invalid">Please enter a valid email address</string>
+    <string name="auth_error_password_required">Please enter your password</string>
+    <string name="auth_error_password_short">Password must be at least 8 characters</string>
+    <string name="auth_error_password_mismatch">Passwords do not match</string>
+    <string name="auth_error_terms_required">Please accept the Terms &amp; Privacy Policy</string>
+    <string name="auth_error_generic">Something went wrong. Please try again.</string>
+</resources>

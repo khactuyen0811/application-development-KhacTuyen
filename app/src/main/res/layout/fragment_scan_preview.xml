@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:orientation="vertical">
+
+    <!-- ============ Top bar ============ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_container_lowest"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_md"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingBottom="@dimen/space_md">
+
+        <ImageView
+            android:id="@+id/buttonBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/core_preview_back"
+            android:focusable="true"
+            android:padding="@dimen/space_sm"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:layout_weight="1"
+            android:text="@string/core_preview_title"
+            android:textAppearance="@style/TextAppearance.ASMDong.HeadlineSm"
+            android:textColor="@color/text_primary" />
+
+        <ImageView
+            android:id="@+id/buttonBookmark"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/core_preview_bookmark"
+            android:focusable="true"
+            android:padding="@dimen/space_sm"
+            android:src="@drawable/ic_core_bookmark"
+            app:tint="@color/text_secondary" />
+
+        <ImageView
+            android:id="@+id/buttonShare"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="@string/core_preview_share"
+            android:focusable="true"
+            android:padding="@dimen/space_sm"
+            android:src="@drawable/ic_core_share"
+            app:tint="@color/text_secondary" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/space_sm"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/space_xl">
+
+            <!-- ============ Status strip ============ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/ic_core_circle_dark"
+                    android:backgroundTint="@color/success_soft"
+                    android:importantForAccessibility="no"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_core_check_circle"
+                    app:tint="@color/success" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/core_preview_problem_solved"
+                    android:textAppearance="@style/TextAppearance.ASMDong.LabelLg"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+
+            <!-- ============ Scan thumbnail ============ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ASMDong.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                app:cardCornerRadius="@dimen/radius_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/ic_core_scan_thumb"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_size_sm"
+                                android:layout_height="@dimen/icon_size_sm"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_core_scan"
+                                app:tint="@color/brand_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_xs"
+                                android:text="@string/core_preview_original_scan"
+                                android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                                android:textColor="@color/text_secondary" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textSubjectName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelLg"
+                            android:textColor="@color/text_primary"
+                            tools:text="Toán • Phương trình bậc 2" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/core_preview_processed_in"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                            android:textColor="@color/text_tertiary" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/buttonRetake"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ic_core_suggestion_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:paddingStart="@dimen/space_md"
+                        android:paddingTop="@dimen/space_sm"
+                        android:paddingEnd="@dimen/space_md"
+                        android:paddingBottom="@dimen/space_sm"
+                        android:text="@string/core_preview_retake"
+                        android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                        android:textColor="@color/brand_primary" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ============ Recognized (OCR) ============ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ASMDong.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                app:cardCornerRadius="@dimen/radius_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/textSubjectChip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/ic_core_suggestion_pill"
+                            android:paddingStart="@dimen/space_md"
+                            android:paddingTop="@dimen/space_xs"
+                            android:paddingEnd="@dimen/space_md"
+                            android:paddingBottom="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                            android:textColor="@color/brand_primary"
+                            tools:text="Toán • Phương trình bậc 2" />
+
+                        <TextView
+                            android:id="@+id/textOcrConfidence"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_sm"
+                            android:background="@drawable/ic_core_streak_pill"
+                            android:paddingStart="@dimen/space_sm"
+                            android:paddingTop="@dimen/space_xs"
+                            android:paddingEnd="@dimen/space_sm"
+                            android:paddingBottom="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                            android:textColor="@color/brand_amber_text"
+                            tools:text="96% OCR Confidence" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:background="@drawable/bg_soft_primary"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_md">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/core_preview_recognized"
+                            android:textAllCaps="true"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                            android:textColor="@color/text_tertiary" />
+
+                        <TextView
+                            android:id="@+id/textOcr"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:fontFamily="monospace"
+                            android:gravity="center"
+                            android:textAppearance="@style/TextAppearance.ASMDong.HeadlineMd"
+                            android:textColor="@color/text_primary"
+                            tools:text="Giải phương trình x² + 5x + 6 = 0" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ============ Quick solution ============ -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/ic_core_solution_gradient"
+                android:clipToOutline="true"
+                android:elevation="4dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="140dp"
+                        android:layout_height="140dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="-40dp"
+                        android:layout_marginEnd="-30dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_core_amber_glow" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_lg">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/ic_core_circle_dark"
+                                android:backgroundTint="#33FFFFFF"
+                                android:importantForAccessibility="no"
+                                android:padding="@dimen/space_sm"
+                                android:src="@drawable/ic_core_bolt"
+                                app:tint="@color/white" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_sm"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/core_preview_quick_solution"
+                                    android:textAllCaps="true"
+                                    android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                                    android:textColor="@color/on_primary_container" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/core_preview_method"
+                                    android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                                    android:textColor="@color/white" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/ic_core_streak_pill"
+                                android:paddingStart="@dimen/space_md"
+                                android:paddingTop="@dimen/space_xs"
+                                android:paddingEnd="@dimen/space_md"
+                                android:paddingBottom="@dimen/space_xs"
+                                android:text="@string/core_preview_verified"
+                                android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                                android:textColor="@color/brand_amber_text" />
+                        </LinearLayout>
+
+                        <!-- Final answer callout -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            android:background="@drawable/ic_core_glass_card"
+                            android:backgroundTint="#33FFFFFF"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="@dimen/space_md">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/core_preview_final_answer"
+                                android:textAppearance="@style/TextAppearance.ASMDong.LabelLg"
+                                android:textColor="@color/white" />
+
+                            <TextView
+                                android:id="@+id/textFinalAnswer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.ASMDong.HeadlineLgMobile"
+                                android:textColor="@color/brand_amber"
+                                android:textStyle="bold"
+                                tools:text="x = -2 hoặc x = -3" />
+                        </LinearLayout>
+
+                        <!-- Steps -->
+                        <LinearLayout
+                            android:id="@+id/containerSteps"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </FrameLayout>
+            </FrameLayout>
+
+            <!-- ============ AI commentary ============ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ASMDong.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                app:cardCornerRadius="@dimen/radius_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/ic_core_circle_dark"
+                        android:backgroundTint="@color/brand_amber_container"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/space_sm"
+                        android:src="@drawable/ic_core_lightbulb"
+                        app:tint="@color/brand_amber_text" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/core_preview_commentary"
+                                android:textAppearance="@style/TextAppearance.ASMDong.LabelLg"
+                                android:textColor="@color/text_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/ic_core_suggestion_pill"
+                                android:backgroundTint="@color/surface_container_high"
+                                android:paddingStart="@dimen/space_sm"
+                                android:paddingTop="2dp"
+                                android:paddingEnd="@dimen/space_sm"
+                                android:paddingBottom="2dp"
+                                android:text="@string/core_preview_key_tip"
+                                android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                                android:textColor="@color/text_secondary" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textCommentary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.ASMDong.BodySm"
+                            android:textColor="@color/text_secondary"
+                            tools:text="Phương trình có 2 nghiệm phân biệt vì Δ = 1 > 0." />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ============ CTAs ============ -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonAskFollowUp"
+                style="@style/Widget.ASMDong.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/core_preview_cta_chat"
+                app:icon="@drawable/ic_core_forum"
+                app:iconGravity="textStart"
+                app:iconTint="@color/on_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonPractice"
+                style="@style/Widget.ASMDong.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/core_preview_cta_practice"
+                app:backgroundTint="@color/surface_container_low"
+                android:textColor="@color/brand_primary"
+                app:icon="@drawable/ic_core_bolt"
+                app:iconGravity="textStart"
+                app:iconTint="@color/brand_primary" />
+
+            <!-- ============ Feedback ============ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.ASMDong.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                app:cardCornerRadius="@dimen/radius_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_size_md"
+                        android:layout_height="@dimen/icon_size_md"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_core_forum"
+                        app:tint="@color/brand_primary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:layout_weight="1"
+                        android:text="@string/core_preview_feedback_question"
+                        android:textAppearance="@style/TextAppearance.ASMDong.BodySm"
+                        android:textColor="@color/text_secondary" />
+
+                    <ImageView
+                        android:id="@+id/buttonThumbUp"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/ic_core_icon_square"
+                        android:backgroundTint="@color/surface_container_low"
+                        android:clickable="true"
+                        android:contentDescription="@string/core_preview_feedback_question"
+                        android:focusable="true"
+                        android:padding="@dimen/space_sm"
+                        android:src="@drawable/ic_core_thumbs_up"
+                        app:tint="@color/text_secondary" />
+
+                    <ImageView
+                        android:id="@+id/buttonThumbDown"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="@dimen/space_sm"
+                        android:background="@drawable/ic_core_icon_square"
+                        android:backgroundTint="@color/surface_container_low"
+                        android:clickable="true"
+                        android:contentDescription="@string/core_preview_feedback_question"
+                        android:focusable="true"
+                        android:padding="@dimen/space_sm"
+                        android:src="@drawable/ic_core_thumbs_down"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

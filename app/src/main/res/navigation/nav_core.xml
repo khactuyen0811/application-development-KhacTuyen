@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_core"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.asm_dong.presentation.home.HomeFragment"
+        android:label="Home">
+        <action
+            android:id="@+id/action_home_to_aiChat"
+            app:destination="@id/aiChatFragment" />
+        <action
+            android:id="@+id/action_home_to_cameraScanner"
+            app:destination="@id/cameraScannerFragment" />
+        <action
+            android:id="@+id/action_home_to_practiceGenerator"
+            app:destination="@id/practiceGeneratorFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aiChatFragment"
+        android:name="com.example.asm_dong.presentation.chat.AiChatFragment"
+        android:label="Ask AI" />
+
+    <fragment
+        android:id="@+id/cameraScannerFragment"
+        android:name="com.example.asm_dong.presentation.scanner.CameraScannerFragment"
+        android:label="Camera Scanner">
+        <action
+            android:id="@+id/action_cameraScanner_to_scanPreview"
+            app:destination="@id/scanPreviewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scanPreviewFragment"
+        android:name="com.example.asm_dong.presentation.scanner.ScanPreviewFragment"
+        android:label="Scan Solution Preview">
+        <action
+            android:id="@+id/action_scanPreview_to_practiceGenerator"
+            app:destination="@id/practiceGeneratorFragment" />
+    </fragment>
+</navigation>

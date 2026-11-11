@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ Typography (DESIGN.md, Inter) ============ -->
+    <style name="TextAppearance.ASMDong" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter_variable</item>
+        <item name="fontFamily">@font/inter_variable</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.HeadlineLg" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">32sp</item>
+        <item name="android:lineHeight">40sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.HeadlineLgMobile" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">24sp</item>
+        <item name="android:lineHeight">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.HeadlineMd" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">20sp</item>
+        <item name="android:lineHeight">28sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.HeadlineSm" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">18sp</item>
+        <item name="android:lineHeight">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.BodyLg" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineHeight">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.BodyMd" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineHeight">24sp</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.BodySm" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">20sp</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.LabelLg" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.LabelMd" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineHeight">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="TextAppearance.ASMDong.LabelSm" parent="TextAppearance.ASMDong">
+        <item name="android:textSize">11sp</item>
+        <item name="android:lineHeight">14sp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- ============ Buttons ============ -->
+    <style name="Widget.ASMDong.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/btn_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/radius_lg</item>
+        <item name="android:textAppearance">@style/TextAppearance.ASMDong.LabelLg</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">@dimen/space_lg</item>
+        <item name="android:paddingEnd">@dimen/space_lg</item>
+    </style>
+
+    <style name="Widget.ASMDong.Button.Primary">
+        <item name="backgroundTint">@color/brand_primary</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="rippleColor">@color/primary_fixed_dim</item>
+    </style>
+
+    <style name="Widget.ASMDong.Button.Secondary">
+        <item name="backgroundTint">@color/brand_primary_soft</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="strokeColor">@color/brand_primary_soft</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.ASMDong.Button.Outlined">
+        <item name="backgroundTint">@color/surface_container_lowest</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.ASMDong.Button.Accent">
+        <item name="backgroundTint">@color/brand_amber</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.ASMDong.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.ASMDong.LabelLg</item>
+        <item name="android:minHeight">@dimen/btn_height</item>
+        <item name="cornerRadius">@dimen/radius_lg</item>
+    </style>
+
+    <style name="Widget.ASMDong.Button.Icon" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">@color/text_primary</item>
+    </style>
+
+    <!-- ============ Cards ============ -->
+    <style name="Widget.ASMDong.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardBackgroundColor">@color/surface_container_lowest</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">@dimen/stroke_width</item>
+        <item name="cardElevation">2dp</item>
+        <item name="contentPadding">@dimen/space_md</item>
+    </style>
+
+    <style name="Widget.ASMDong.Card.Flat">
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.ASMDong.Card.Tinted">
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardBackgroundColor">@color/brand_primary_soft</item>
+    </style>
+
+    <!-- ============ Chips ============ -->
+    <style name="Widget.ASMDong.Chip" parent="Widget.Material3.Chip.Assist">
+        <item name="chipMinHeight">@dimen/chip_height</item>
+        <item name="chipCornerRadius">@dimen/radius_full</item>
+        <item name="chipStrokeColor">@color/border</item>
+        <item name="chipStrokeWidth">@dimen/stroke_width</item>
+        <item name="chipBackgroundColor">@color/surface_container_lowest</item>
+        <item name="android:textAppearance">@style/TextAppearance.ASMDong.LabelMd</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="chipIconTint">@color/text_secondary</item>
+    </style>
+
+    <style name="Widget.ASMDong.Chip.Selected">
+        <item name="chipBackgroundColor">@color/brand_primary_soft</item>
+        <item name="chipStrokeColor">@color/brand_primary</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="chipIconTint">@color/brand_primary</item>
+    </style>
+
+    <!-- ============ Inputs ============ -->
+    <style name="Widget.ASMDong.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_lg</item>
+        <item name="boxBackgroundColor">@color/surface_container_low</item>
+        <item name="boxStrokeColor">@color/border</item>
+        <item name="boxStrokeWidth">@dimen/stroke_width</item>
+        <item name="hintEnabled">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.ASMDong.BodyMd</item>
+    </style>
+
+    <style name="Widget.ASMDong.EditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:minHeight">@dimen/input_height</item>
+        <item name="android:paddingStart">@dimen/space_md</item>
+        <item name="android:paddingEnd">@dimen/space_md</item>
+        <item name="android:textAppearance">@style/TextAppearance.ASMDong.BodyMd</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+    </style>
+
+    <!-- ============ Bottom Navigation ============ -->
+    <style name="Widget.ASMDong.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/surface_container_lowest</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.ASMDong.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.ASMDong.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_primary_soft</item>
+    </style>
+
+    <!-- ============ Other ============ -->
+    <style name="Widget.ASMDong.Progressbar" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackColor">@color/brand_primary_soft</item>
+        <item name="indicatorColor">@color/brand_primary</item>
+        <item name="trackThickness">@dimen/progress_track_height</item>
+        <item name="trackCornerRadius">2dp</item>
+    </style>
+
+    <style name="ShapeAppearance.ASMDong.OtpBox" parent="">
+        <item name="cornerSize">@dimen/radius_md</item>
+    </style>
+</resources>

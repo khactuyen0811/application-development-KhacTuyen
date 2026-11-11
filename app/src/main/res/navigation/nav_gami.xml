@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_gami"
+    app:startDestination="@id/profileFragment">
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.asm_dong.presentation.profile.ProfileFragment"
+        android:label="Profile">
+        <action
+            android:id="@+id/action_profile_to_achievements"
+            app:destination="@id/achievementsFragment" />
+        <action
+            android:id="@+id/action_profile_to_leaderboard"
+            app:destination="@id/leaderboardFragment" />
+        <action
+            android:id="@+id/action_profile_to_settings"
+            app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/achievementsFragment"
+        android:name="com.example.asm_dong.presentation.gamification.achievements.AchievementsFragment"
+        android:label="Achievements" />
+
+    <fragment
+        android:id="@+id/leaderboardFragment"
+        android:name="com.example.asm_dong.presentation.gamification.leaderboard.LeaderboardFragment"
+        android:label="Leaderboard" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.asm_dong.presentation.settings.SettingsFragment"
+        android:label="Settings">
+        <action
+            android:id="@+id/action_settings_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/root_nav"
+            app:popUpToInclusive="true" />
+    </fragment>
+</navigation>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/space_sm"
+    android:paddingBottom="@dimen/space_sm">
+
+    <TextView
+        android:id="@+id/textStepNumber"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:background="@drawable/ic_core_circle_dark"
+        android:backgroundTint="@color/primary_fixed"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+        android:textColor="@color/on_primary_fixed"
+        tools:text="1" />
+
+    <TextView
+        android:id="@+id/textStepContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_sm"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.ASMDong.BodySm"
+        android:textColor="@color/text_secondary"
+        tools:text="Nhận diện: x² + 5x + 6 = 0 với a = 1, b = 5, c = 6." />
+</LinearLayout>

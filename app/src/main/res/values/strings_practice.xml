@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ Practice generator ============ -->
+    <string name="practice_generator_title">AI Smart Quiz Builder</string>
+    <string name="practice_generator_subtitle">Tailored to your weaknesses based on recent AI chat questions &amp; mistake notebook.</string>
+    <string name="practice_generator_pill">Live Adaptive Diagnostics</string>
+    <string name="practice_generator_step_subject">Select Subject &amp; Topic</string>
+    <string name="practice_generator_step_difficulty">Difficulty Level</string>
+    <string name="practice_generator_step_format">Format &amp; Timer</string>
+    <string name="practice_generator_custom">Custom</string>
+    <string name="practice_generator_subject_label">Subject</string>
+    <string name="practice_generator_topics_label">Focus Topics</string>
+    <string name="practice_generator_topic_focus">Focus</string>
+    <string name="practice_generator_difficulty_easy">Foundation (Easy)</string>
+    <string name="practice_generator_difficulty_easy_desc">Core definitions &amp; basic standard equations</string>
+    <string name="practice_generator_difficulty_medium">Application</string>
+    <string name="practice_generator_difficulty_medium_desc">Multi-step problems targeting your mistake history</string>
+    <string name="practice_generator_difficulty_hard">Advanced / National Exam</string>
+    <string name="practice_generator_difficulty_hard_desc">High-distinction questions for the top score tier</string>
+    <string name="practice_generator_recommended">Recommended</string>
+    <string name="practice_generator_questions_label">Number of Questions</string>
+    <string name="practice_generator_timer_label">Timer</string>
+    <string name="practice_generator_generate">Generate Quiz</string>
+    <string name="practice_generator_generating">Generating your quiz…</string>
+    <string name="practice_generator_autosave">Auto-saves answers if connection drops</string>
+    <string name="practice_generator_error">Could not generate the quiz. Please try again.</string>
+
+    <!-- ============ Quiz taking ============ -->
+    <string name="practice_quiz_session">Quiz Session</string>
+    <string name="practice_quiz_level">Lv%1$d</string>
+    <string name="practice_quiz_timer">%1$02d:%2$02d left</string>
+    <string name="practice_quiz_question_progress">Question %1$d / %2$d</string>
+    <string name="practice_quiz_answered">%1$d%% answered</string>
+    <string name="practice_quiz_xp">Complete for +%1$d XP</string>
+    <string name="practice_quiz_difficulty">Difficulty: %1$s</string>
+    <string name="practice_quiz_select_one">Select the 1 correct answer from the choices below.</string>
+    <string name="practice_quiz_reference_curve">Reference curve (y\' = 0)</string>
+    <string name="practice_quiz_current_selection">Current selection</string>
+    <string name="practice_quiz_next">Next</string>
+    <string name="practice_quiz_submit">Submit</string>
+    <string name="practice_quiz_previous">Previous</string>
+    <string name="practice_quiz_time_up">Time is up! Your answers have been submitted.</string>
+    <string name="practice_quiz_loading">Preparing your quiz…</string>
+
+    <!-- ============ Quiz result ============ -->
+    <string name="practice_result_completed">Quiz Completed!</string>
+    <string name="practice_result_badge">%1$s Drill #%2$s Completed</string>
+    <string name="practice_result_subtitle">Solid understanding of the fundamentals. Keep the streak alive!</string>
+    <string name="practice_result_score">%1$d%%</string>
+    <string name="practice_result_score_sub">%1$d of %2$d</string>
+    <string name="practice_result_proficient">Great Job! Proficient</string>
+    <string name="practice_result_correct">Correct</string>
+    <string name="practice_result_time">Time Taken</string>
+    <string name="practice_result_xp">XP Earned</string>
+    <string name="practice_result_streak">Streak</string>
+    <string name="practice_result_days">%1$d days</string>
+    <string name="practice_result_breakdown">Questions Breakdown</string>
+    <string name="practice_result_total_questions">%1$d Questions Total</string>
+    <string name="practice_result_your_answer">Your answer: %1$s</string>
+    <string name="practice_result_correct_answer">Correct answer: %1$s</string>
+    <string name="practice_result_try_again">Try again</string>
+    <string name="practice_result_view_progress">View progress</string>
+    <string name="practice_result_back_home">Back to Home</string>
+    <string name="practice_result_review">Review</string>
+    <string name="practice_result_question_label">Question %1$d</string>
+
+    <!-- ============ Progress analytics ============ -->
+    <string name="practice_progress_title">Study Analytics</string>
+    <string name="practice_progress_subtitle">Track your mastery &amp; consistency</string>
+    <string name="practice_progress_streak">%1$d Days</string>
+    <string name="practice_progress_period_week">7 Days</string>
+    <string name="practice_progress_period_month">30 Days</string>
+    <string name="practice_progress_period_year">This Year</string>
+    <string name="practice_progress_weekly_title">Weekly Study Time</string>
+    <string name="practice_progress_hours">%1$.1f hrs</string>
+    <string name="practice_progress_trend">+%1$d%%</string>
+    <string name="practice_progress_vs_last">+%1$.1f hrs vs last period</string>
+    <string name="practice_progress_goal_of">of %1$dh</string>
+    <string name="practice_progress_percent">%1$d%%</string>
+    <string name="practice_progress_peak_day">%1$s: Best Focus Session (%2$d mins)</string>
+    <string name="practice_progress_avg_per_day">Avg %1$.1fh/day</string>
+    <string name="practice_progress_quiz_accuracy">Quiz Accuracy</string>
+    <string name="practice_progress_quiz_accuracy_desc">Your average score across the last 20 quizzes.</string>
+    <string name="practice_progress_subjects">Subject Mastery Breakdown</string>
+    <string name="practice_progress_view_all">View All</string>
+    <string name="practice_progress_mastery">Mastery</string>
+    <string name="practice_progress_ai_title">AI Recommendation</string>
+    <string name="practice_progress_ai_body">AI recommends a 10-minute targeted drill to fix your weakest topic.</string>
+    <string name="practice_progress_ai_action">Start AI Remediation</string>
+    <string name="practice_progress_loading">Loading your analytics…</string>
+</resources>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/badgeCard"
+    style="@style/Widget.ASMDong.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/space_xs"
+    app:cardCornerRadius="@dimen/radius_lg"
+    app:contentPadding="@dimen/space_sm">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <FrameLayout
+                android:id="@+id/badgeIconContainer"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="start"
+                android:layout_marginTop="@dimen/space_xs"
+                android:background="@drawable/ic_gami_bg_circle_amber"
+                android:padding="@dimen/space_sm">
+
+                <ImageView
+                    android:id="@+id/badgeIcon"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_gami_star"
+                    app:tint="@color/brand_amber_text" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/badgeXp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/space_xs"
+                android:layout_marginEnd="@dimen/space_xs"
+                android:background="@drawable/ic_gami_bg_pill_amber"
+                android:paddingStart="@dimen/space_sm"
+                android:paddingTop="2dp"
+                android:paddingEnd="@dimen/space_sm"
+                android:paddingBottom="2dp"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                android:textColor="@color/brand_amber_text"
+                tools:text="+25 XP" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/badgeTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelLg"
+                android:textColor="@color/on_surface"
+                tools:text="Early Bird" />
+
+            <ImageView
+                android:id="@+id/badgeStateIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="@dimen/space_xs"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_gami_check_circle"
+                app:tint="@color/brand_primary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/badgeDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textAppearance="@style/TextAppearance.ASMDong.BodySm"
+            android:textColor="@color/text_secondary"
+            tools:text="Complete your first study session" />
+
+        <TextView
+            android:id="@+id/badgeStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+            android:textColor="@color/brand_primary"
+            tools:text="Unlocked" />
+
+        <LinearLayout
+            android:id="@+id/badgeProgressGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/gami_achievements_badge_progress_label"
+                    android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                    android:textColor="@color/text_tertiary" />
+
+                <TextView
+                    android:id="@+id/badgeProgressText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                    android:textColor="@color/text_tertiary"
+                    tools:text="4/5" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/badgeProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:progress="80"
+                app:indicatorColor="@color/brand_primary"
+                app:trackColor="@color/surface_container_highest"
+                app:trackCornerRadius="2dp"
+                app:trackThickness="@dimen/progress_track_height" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ================= Home ================= -->
+    <string name="core_home_greeting_morning">Good morning, %1$s</string>
+    <string name="core_home_greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="core_home_greeting_evening">Good evening, %1$s</string>
+    <string name="core_home_subtitle">Ready to hit your learning goals today?</string>
+    <string name="core_home_streak">%1$d-day streak</string>
+    <string name="core_home_level">Level %1$d</string>
+    <string name="core_home_xp_progress">%1$d / %2$d XP</string>
+    <string name="core_home_xp_to_next">+%1$d XP to reach Level %2$d</string>
+    <string name="core_home_ask_ai_title">Ask AI Now</string>
+    <string name="core_home_ask_ai_subtitle">Scan problems, take photos, or type any question</string>
+    <string name="core_home_ask_ai_badge">Free 24/7 AI Tutor</string>
+    <string name="core_home_free">Free</string>
+    <string name="core_home_snap_photo">Snap Photo</string>
+    <string name="core_home_voice_ask">Voice Ask</string>
+    <string name="core_home_quick_ask">Ask</string>
+    <string name="core_home_quick_scan">Scan</string>
+    <string name="core_home_quick_practice">Practice</string>
+    <string name="core_home_quick_bookmarks">Bookmarks</string>
+    <string name="core_home_stat_questions">Questions Asked</string>
+    <string name="core_home_stat_accuracy">Quiz Accuracy</string>
+    <string name="core_home_stat_minutes">Minutes Today</string>
+    <string name="core_home_stat_bookmarks">Bookmarks</string>
+    <string name="core_home_stat_questions_value">%1$d</string>
+    <string name="core_home_stat_accuracy_value">%1$d%%</string>
+    <string name="core_home_stat_minutes_value">%1$d min</string>
+    <string name="core_home_stat_bookmarks_value">%1$d</string>
+    <string name="core_home_bookmarks_toast">Bookmark feature is coming soon</string>
+
+    <!-- ================= AI Chat ================= -->
+    <string name="core_chat_title">Ask AI</string>
+    <string name="core_chat_mentor_status">AI Mentor • Online</string>
+    <string name="core_chat_day_divider">Today</string>
+    <string name="core_chat_input_hint">Ask a question or enter formula…</string>
+    <string name="core_chat_send">Send</string>
+    <string name="core_chat_thinking">AI đang suy nghĩ…</string>
+    <string name="core_chat_confidence">Confidence %1$d%%</string>
+    <string name="core_chat_mentor_name">AI Mentor</string>
+    <string name="core_chat_final_answer_label">Final Answer</string>
+    <string name="core_chat_steps_header">Step-by-step</string>
+    <string name="core_chat_steps_count">%1$d steps</string>
+    <string name="core_chat_suggestions_header">Suggested follow-ups</string>
+    <string name="core_chat_suggestion_format">%1$s ↗</string>
+    <string name="core_chat_attach">Attach file</string>
+    <string name="core_chat_history">Chat history</string>
+    <string name="core_chat_back">Back</string>
+    <string name="core_chat_error">Could not reach the AI mentor. Please try again.</string>
+
+    <!-- ================= Camera Scanner ================= -->
+    <string name="core_scanner_close">Exit scanner</string>
+    <string name="core_scanner_subject_math">Math (Calculus)</string>
+    <string name="core_scanner_subject_physics">Physics</string>
+    <string name="core_scanner_subject_chemistry">Chemistry</string>
+    <string name="core_scanner_subject_english">English</string>
+    <string name="core_scanner_subject_literature">Literature</string>
+    <string name="core_scanner_grid_toggle">Toggle grid lines</string>
+    <string name="core_scanner_flash_toggle">Toggle flash mode</string>
+    <string name="core_scanner_analyzing">AI đang phân tích…</string>
+    <string name="core_scanner_ready">Sẵn sàng quét đề bài</string>
+    <string name="core_scanner_confidence">%1$d%%</string>
+    <string name="core_scanner_auto_focus">Auto-focus active</string>
+    <string name="core_scanner_capture">Capture problem snapshot</string>
+    <string name="core_scanner_gallery">Gallery</string>
+    <string name="core_scanner_type_in">Type In</string>
+    <string name="core_scanner_mode_single">Single Question</string>
+    <string name="core_scanner_mode_multi">Multi-part</string>
+    <string name="core_scanner_mode_page">Full Page / Exam Sheet</string>
+    <string name="core_scanner_tip">Hold steady. Ensure good lighting for best AI accuracy.</string>
+    <string name="core_scanner_pick_subject">Choose a subject</string>
+    <string name="core_scanner_problem_label">Problem 04 • Definite Integral</string>
+    <string name="core_scanner_problem_text">Find the integral: ∫₀² (3x² + 2x - 5) dx</string>
+    <string name="core_scanner_gallery_action">Pick an image from the gallery</string>
+    <string name="core_scanner_manual_action">Type the problem manually</string>
+
+    <!-- ================= Scan Preview ================= -->
+    <string name="core_preview_title">Scan Solution</string>
+    <string name="core_preview_problem_solved">Problem Solved</string>
+    <string name="core_preview_original_scan">Original Scan</string>
+    <string name="core_preview_processed_in">Processed in 0.8s</string>
+    <string name="core_preview_retake">Retake</string>
+    <string name="core_preview_recognized">Đã nhận diện</string>
+    <string name="core_preview_ocr_confidence">%1$d%% OCR Confidence</string>
+    <string name="core_preview_quick_solution">Quick Solution</string>
+    <string name="core_preview_verified">Verified</string>
+    <string name="core_preview_final_answer">Final Answer:</string>
+    <string name="core_preview_commentary">Bình luận từ AI Mentor</string>
+    <string name="core_preview_key_tip">Key Tip</string>
+    <string name="core_preview_cta_chat">Ask follow-up</string>
+    <string name="core_preview_cta_practice">Practice this</string>
+    <string name="core_preview_available">%1$d available</string>
+    <string name="core_preview_feedback_question">Was this solution helpful?</string>
+    <string name="core_preview_feedback_thanks">Thanks for your feedback!</string>
+    <string name="core_preview_back">Back</string>
+    <string name="core_preview_bookmark">Bookmark solution</string>
+    <string name="core_preview_share">Share solution</string>
+    <string name="core_preview_method">Phương pháp giải nhanh</string>
+    <string name="core_preview_step_format">Bước %1$d</string>
+    <string name="core_preview_bookmark_added">Saved to bookmarks</string>
+</resources>

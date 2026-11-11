@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="vertical"
+    android:paddingStart="64dp"
+    android:paddingTop="@dimen/space_xs"
+    android:paddingEnd="@dimen/space_xs"
+    android:paddingBottom="@dimen/space_sm">
+
+    <TextView
+        android:id="@+id/textMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/ic_core_bubble_user"
+        android:padding="@dimen/space_md"
+        android:textAppearance="@style/TextAppearance.ASMDong.BodyMd"
+        android:textColor="@color/white"
+        tools:text="Giải phương trình x² + 5x + 6 = 0" />
+
+    <TextView
+        android:id="@+id/textTimestamp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:drawablePadding="@dimen/space_xs"
+        android:gravity="end"
+        android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+        android:textColor="@color/text_tertiary"
+        app:drawableEndCompat="@drawable/ic_core_check_circle"
+        app:drawableTint="@color/brand_primary"
+        tools:text="14:02" />
+</LinearLayout>

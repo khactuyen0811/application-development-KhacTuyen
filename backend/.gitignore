@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+logs/
+*.log
+.env
+.env.local
+env/*.env
+!env/*.example
+firebase-service-account.json
+.DS_Store
+.data/
+.cache/

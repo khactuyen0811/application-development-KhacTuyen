@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ Achievements ============ -->
+    <string name="gami_achievements_title">Achievements</string>
+    <string name="gami_achievements_eyebrow">Milestones</string>
+    <string name="gami_achievements_heading">Achievements &amp; Badges</string>
+    <string name="gami_achievements_unlocked_count">%1$d of %2$d Unlocked</string>
+    <string name="gami_achievements_rank_label">Current Rank</string>
+    <string name="gami_achievements_rank_value">Super Scholar</string>
+    <string name="gami_achievements_rank_hint">Top %1$d%% this study term</string>
+    <string name="gami_achievements_reward_label">Reward Bonus</string>
+    <string name="gami_achievements_reward_value">+%1$d XP</string>
+    <string name="gami_achievements_xp_progress">%1$d / %2$d XP</string>
+    <string name="gami_achievements_xp_to_next">+%1$d XP to Level %2$d</string>
+    <string name="gami_achievements_level_badge">Lv.%1$d</string>
+    <string name="gami_achievements_filter_all">All</string>
+    <string name="gami_achievements_filter_achievement">Achievement</string>
+    <string name="gami_achievements_filter_streak">Streak</string>
+    <string name="gami_achievements_filter_subject">Subject</string>
+    <string name="gami_achievements_filter_speed">Speed</string>
+    <string name="gami_achievements_badge_unlocked">Unlocked</string>
+    <string name="gami_achievements_badge_progress">%1$d/%2$d</string>
+    <string name="gami_achievements_badge_progress_label">Progress</string>
+    <string name="gami_achievements_badge_xp">+%1$d XP</string>
+    <string name="gami_achievements_perks_title">Level Up Perks</string>
+    <string name="gami_achievements_perks_body">Unlock more badges to level up your profile tier and earn Pro subscription discounts!</string>
+
+    <!-- ============ Leaderboard ============ -->
+    <string name="gami_leaderboard_title">Leaderboard</string>
+    <string name="gami_leaderboard_league">Diamond League</string>
+    <string name="gami_leaderboard_week">Week %1$d Quest</string>
+    <string name="gami_leaderboard_resets">Resets in %1$s</string>
+    <string name="gami_leaderboard_scope_global">Global</string>
+    <string name="gami_leaderboard_scope_friends">Friends</string>
+    <string name="gami_leaderboard_scope_school">School</string>
+    <string name="gami_leaderboard_scope_global_sub">All students</string>
+    <string name="gami_leaderboard_scope_friends_sub">Your study circle</string>
+    <string name="gami_leaderboard_scope_school_sub">Olympia High School</string>
+    <string name="gami_leaderboard_runner_ups">Runner Ups</string>
+    <string name="gami_leaderboard_top_students">Top %1$d Students</string>
+    <string name="gami_leaderboard_you">YOU</string>
+    <string name="gami_leaderboard_xp_earned">XP Earned</string>
+    <string name="gami_leaderboard_rank_format">#%1$d</string>
+    <string name="gami_leaderboard_streak_days">%1$d-day streak</string>
+    <string name="gami_leaderboard_xp_format">%1$d XP</string>
+    <string name="gami_leaderboard_xp_value">%1$d</string>
+    <string name="gami_leaderboard_your_rank_format">#%1$d - %2$d XP - %3$d-day streak</string>
+    <string name="gami_leaderboard_empty">No ranking data for this scope yet.</string>
+
+    <!-- ============ Profile ============ -->
+    <string name="gami_profile_title">Profile</string>
+    <string name="gami_profile_level_pill">Level %1$d</string>
+    <string name="gami_profile_tier">%1$s</string>
+    <string name="gami_profile_xp_progress">%1$d / %2$d XP</string>
+    <string name="gami_profile_current_tier">Current tier: %1$d XP</string>
+    <string name="gami_profile_xp_to_next_level">%1$d XP to Level %2$d</string>
+    <string name="gami_profile_stat_questions">Questions Asked</string>
+    <string name="gami_profile_stat_accuracy">Accuracy Rate</string>
+    <string name="gami_profile_stat_streak">Day Streak</string>
+    <string name="gami_profile_stat_accuracy_value">%1$d%%</string>
+    <string name="gami_profile_stat_streak_value">%1$d days</string>
+    <string name="gami_profile_pro_plan">PRO PLAN</string>
+    <string name="gami_profile_pro_trial">Active Trial</string>
+    <string name="gami_profile_pro_title">BrightPath AI Pro</string>
+    <string name="gami_profile_pro_body">Unlimited GPT-4o Math &amp; Physics solver with bilingual step-by-step visual proofs.</string>
+    <string name="gami_profile_upgrade">Upgrade</string>
+    <string name="gami_profile_menu_academic">Academic Setup</string>
+    <string name="gami_profile_menu_library">Library &amp; Rewards</string>
+    <string name="gami_profile_menu_support">Preferences &amp; Support</string>
+    <string name="gami_profile_row_subjects">Target Subjects</string>
+    <string name="gami_profile_row_mentor_style">AI Mentor Style</string>
+    <string name="gami_profile_row_knowledge_map">Knowledge Map</string>
+    <string name="gami_profile_row_saved">Saved &amp; Bookmarks</string>
+    <string name="gami_profile_row_achievements">My Achievements</string>
+    <string name="gami_profile_row_leaderboard">Leaderboard</string>
+    <string name="gami_profile_row_settings">Settings</string>
+    <string name="gami_profile_row_settings_sub">Notifications, appearance, account</string>
+    <string name="gami_profile_achievements_sub">%1$d unlocked of %2$d badges</string>
+    <string name="gami_profile_new_badge">New</string>
+
+    <!-- ============ Settings ============ -->
+    <string name="gami_settings_title">Settings</string>
+    <string name="gami_settings_group_account">Account &amp; Profile</string>
+    <string name="gami_settings_group_account_sub">Identity &amp; Security</string>
+    <string name="gami_settings_group_preferences">Preferences</string>
+    <string name="gami_settings_group_preferences_sub">Experience &amp; AI</string>
+    <string name="gami_settings_group_appearance">Appearance</string>
+    <string name="gami_settings_group_appearance_sub">Theme</string>
+    <string name="gami_settings_group_about">About</string>
+    <string name="gami_settings_group_about_sub">App info</string>
+    <string name="gami_settings_row_avatar_title">Profile Avatar</string>
+    <string name="gami_settings_row_avatar_sub">Used across your learning journey</string>
+    <string name="gami_settings_row_daily_title">Daily Notifications</string>
+    <string name="gami_settings_row_daily_sub">Daily practice alert at 8:00 PM</string>
+    <string name="gami_settings_row_study_title">Study Reminders</string>
+    <string name="gami_settings_row_study_sub">Nudge me 2 hours before midnight</string>
+    <string name="gami_settings_row_results_title">Result Notifications</string>
+    <string name="gami_settings_row_results_sub">Weekly performance report every Sunday</string>
+    <string name="gami_settings_row_theme_title">Theme</string>
+    <string name="gami_settings_row_theme_sub">Light</string>
+    <string name="gami_settings_row_version_title">Version</string>
+    <string name="gami_settings_version_value">2.4.1 (Build 2025.10.4)</string>
+    <string name="gami_settings_row_clear_title">Clear AI Chat History?</string>
+    <string name="gami_settings_row_clear_sub">Removes past mentor conversations &amp; solved steps</string>
+    <string name="gami_settings_clear_confirm_title">Clear AI Chat History?</string>
+    <string name="gami_settings_clear_confirm_body">This will reset all tutor dialogue contexts across Math, English, and Physics. Your notes and bookmarks will remain intact.</string>
+    <string name="gami_settings_clear_confirm_action">Clear History</string>
+    <string name="gami_settings_clear_done">AI chat history cleared</string>
+    <string name="gami_settings_row_logout_title">Log Out</string>
+    <string name="gami_settings_row_logout_sub">Sign out of your BrightPath account</string>
+    <string name="gami_settings_footer">BrightPath AI Learning Platform</string>
+    <string name="gami_settings_footer_sub">Version %1$s • Made for Students</string>
+</resources>

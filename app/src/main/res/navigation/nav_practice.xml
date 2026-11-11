@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_practice"
+    app:startDestination="@id/practiceGeneratorFragment">
+
+    <fragment
+        android:id="@+id/practiceGeneratorFragment"
+        android:name="com.example.asm_dong.presentation.practice.generator.PracticeGeneratorFragment"
+        android:label="Practice Generator">
+        <action
+            android:id="@+id/action_practiceGenerator_to_quizTaking"
+            app:destination="@id/quizTakingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizTakingFragment"
+        android:name="com.example.asm_dong.presentation.practice.taking.QuizTakingFragment"
+        android:label="Quiz Session">
+        <action
+            android:id="@+id/action_quizTaking_to_quizResult"
+            app:destination="@id/quizResultFragment"
+            app:popUpTo="@id/practiceGeneratorFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizResultFragment"
+        android:name="com.example.asm_dong.presentation.practice.result.QuizResultFragment"
+        android:label="Quiz Result">
+        <action
+            android:id="@+id/action_quizResult_to_progressAnalytics"
+            app:destination="@id/progressAnalyticsFragment" />
+        <action
+            android:id="@+id/action_quizResult_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/root_nav"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_quizResult_to_quizTaking"
+            app:destination="@id/quizTakingFragment"
+            app:popUpTo="@id/quizResultFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/progressAnalyticsFragment"
+        android:name="com.example.asm_dong.presentation.progress.ProgressAnalyticsFragment"
+        android:label="Progress Analytics" />
+</navigation>

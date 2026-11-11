@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:fillViewport="true"
+    tools:context=".presentation.progress.ProgressAnalyticsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin"
+        android:paddingEnd="@dimen/screen_margin"
+        android:paddingTop="@dimen/space_md"
+        android:paddingBottom="@dimen/space_xl">
+
+        <!-- ===== Header ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/practice_progress_title"
+                    android:textAppearance="@style/TextAppearance.ASMDong.HeadlineLgMobile"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/practice_progress_subtitle"
+                    android:textAppearance="@style/TextAppearance.ASMDong.BodySm"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/chip_streak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_sm"
+                android:background="@drawable/bg_soft_amber"
+                android:drawablePadding="@dimen/space_xs"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/space_sm"
+                android:paddingEnd="@dimen/space_sm"
+                android:paddingTop="@dimen/space_xs"
+                android:paddingBottom="@dimen/space_xs"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                android:textColor="@color/brand_amber_text"
+                app:drawableStartCompat="@drawable/ic_practice_flame"
+                app:drawableTint="@color/brand_amber"
+                tools:text="6 Days" />
+        </LinearLayout>
+
+        <!-- ===== Segmented period selector ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:background="@drawable/bg_input"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/seg_week"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_soft_primary"
+                android:gravity="center"
+                android:minHeight="@dimen/btn_height"
+                android:paddingTop="@dimen/space_sm"
+                android:paddingBottom="@dimen/space_sm"
+                android:text="@string/practice_progress_period_week"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                android:textColor="@color/brand_primary" />
+
+            <TextView
+                android:id="@+id/seg_month"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:minHeight="@dimen/btn_height"
+                android:paddingTop="@dimen/space_sm"
+                android:paddingBottom="@dimen/space_sm"
+                android:text="@string/practice_progress_period_month"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/seg_year"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:minHeight="@dimen/btn_height"
+                android:paddingTop="@dimen/space_sm"
+                android:paddingBottom="@dimen/space_sm"
+                android:text="@string/practice_progress_period_year"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- ===== Weekly study time ===== -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.ASMDong.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_study_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/practice_progress_weekly_title"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                            android:textColor="@color/text_secondary" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/txt_study_hours"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.ASMDong.HeadlineLgMobile"
+                                android:textColor="@color/text_primary"
+                                tools:text="14.5 hrs" />
+
+                            <TextView
+                                android:id="@+id/txt_study_trend"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_sm"
+                                android:background="@drawable/bg_soft_primary"
+                                android:paddingStart="@dimen/space_sm"
+                                android:paddingEnd="@dimen/space_sm"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp"
+                                android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                                android:textColor="@color/brand_primary"
+                                tools:text="+18%" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txt_study_delta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                            android:textColor="@color/text_tertiary"
+                            tools:text="+2.3 hrs vs last week" />
+                    </LinearLayout>
+
+                    <com.example.asm_dong.presentation.progress.RadialGaugeView
+                        android:id="@+id/gauge_goal"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_marginStart="@dimen/space_sm" />
+                </LinearLayout>
+
+                <com.example.asm_dong.presentation.progress.BarChartView
+                    android:id="@+id/bar_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:layout_marginTop="@dimen/space_md" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_peak_day"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawablePadding="@dimen/space_xs"
+                        android:gravity="center_vertical"
+                        android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                        android:textColor="@color/text_secondary"
+                        tools:text="Thursday: Best Focus Session (168 mins)" />
+
+                    <TextView
+                        android:id="@+id/txt_avg_per_day"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                        android:textColor="@color/brand_primary"
+                        tools:text="Avg 2.1h/day" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Quiz accuracy ===== -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.ASMDong.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/practice_progress_quiz_accuracy"
+                        android:textAppearance="@style/TextAppearance.ASMDong.HeadlineSm"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:id="@+id/txt_quiz_accuracy"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.ASMDong.HeadlineSm"
+                        android:textColor="@color/brand_primary"
+                        tools:text="78%" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/practice_progress_quiz_accuracy_desc"
+                    android:textAppearance="@style/TextAppearance.ASMDong.BodySm"
+                    android:textColor="@color/text_secondary" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_quiz_accuracy"
+                    style="@style/Widget.ASMDong.Progressbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:max="100"
+                    app:trackThickness="@dimen/progress_track_height" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Subject breakdown ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/practice_progress_subjects"
+                android:textAppearance="@style/TextAppearance.ASMDong.HeadlineSm"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/practice_progress_view_all"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelMd"
+                android:textColor="@color/brand_primary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/subject_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical" />
+
+        <!-- ===== AI recommendation ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:background="@drawable/bg_gradient_hero"
+            android:orientation="vertical"
+            android:padding="@dimen/space_md">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dot_inactive"
+                android:backgroundTint="#33FFFFFF"
+                android:paddingStart="@dimen/space_sm"
+                android:paddingEnd="@dimen/space_sm"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:text="@string/practice_progress_ai_title"
+                android:textAppearance="@style/TextAppearance.ASMDong.LabelSm"
+                android:textColor="@color/on_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/practice_progress_ai_body"
+                android:textAppearance="@style/TextAppearance.ASMDong.BodyMd"
+                android:textColor="@color/on_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_start_remediation"
+                style="@style/Widget.ASMDong.Button.Accent"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/btn_height"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/practice_progress_ai_action"
+                app:icon="@drawable/ic_practice_bolt"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

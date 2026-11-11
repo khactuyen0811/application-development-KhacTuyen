@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_nav"
+    app:startDestination="@id/nav_auth"
+    tools:ignore="UnusedNavigation">
+
+    <include app:graph="@navigation/nav_auth" />
+    <include app:graph="@navigation/nav_setup" />
+    <include app:graph="@navigation/nav_core" />
+    <include app:graph="@navigation/nav_practice" />
+    <include app:graph="@navigation/nav_gami" />
+</navigation>

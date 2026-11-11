@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ Two-Factor Authentication ============ -->
+    <string name="setup_2fa_title">Two-Factor Authentication (2FA)</string>
+    <string name="setup_2fa_description">Enter the 6-digit verification code sent to ng***@brightpath.edu to secure your student account.</string>
+    <string name="setup_2fa_email_masked">ng***@brightpath.edu</string>
+    <string name="setup_2fa_resend_countdown">Resend code in %1$d:%2$02d</string>
+    <string name="setup_2fa_resend">Resend code</string>
+    <string name="setup_2fa_verify">Verify</string>
+    <string name="setup_2fa_verifying">Verifying…</string>
+    <string name="setup_2fa_security_note_title">Security Note</string>
+    <string name="setup_2fa_security_note_body">Never share your OTP with anyone to protect your XP points and personal study data.</string>
+    <string name="setup_2fa_support">Having trouble receiving the code? Contact Support</string>
+    <string name="setup_2fa_error_incomplete">Please enter all 6 digits of the code.</string>
+    <string name="setup_2fa_error_generic">We could not verify this code. Please try again.</string>
+
+    <!-- ============ Personalization (shared header) ============ -->
+    <string name="setup_personalize_eyebrow">PERSONALIZING YOUR EXPERIENCE</string>
+    <string name="setup_personalize_title">Set Up Your Learning Path</string>
+    <string name="setup_personalize_description">Select your current education level and target subjects so AI can tailor problem difficulty, recommendation algorithms, and explanation style for your exams.</string>
+    <string name="setup_step_badge">Step %1$d / 3</string>
+
+    <!-- Step 1 - education level -->
+    <string name="setup_edu_section_title">Current Education Level</string>
+    <string name="setup_edu_select_one">Select 1</string>
+    <string name="setup_edu_middle_school">Middle School (Grades 6 - 9)</string>
+    <string name="setup_edu_middle_school_desc">Build foundations, prepare for entrance exams…</string>
+    <string name="setup_edu_high_school">High School (Grades 10 - 12)</string>
+    <string name="setup_edu_high_school_desc">Graduation &amp; National University Entrance exam prep…</string>
+    <string name="setup_edu_university">College &amp; University</string>
+    <string name="setup_edu_university_desc">Advanced Calculus, CS Programming, Economics…</string>
+    <string name="setup_edu_tip_title">💡 Tip from AI Mentor</string>
+    <string name="setup_edu_tip_body">Curriculum synced with 2025 Standard Educational Framework.</string>
+
+    <!-- Step 2 - subjects -->
+    <string name="setup_subjects_section_title">Target Subjects</string>
+    <string name="setup_subjects_selected_count">Selected: %1$d subject(s)</string>
+    <string name="setup_subjects_description">Tap to select subjects where you need AI tutor assistance with homework and exams.</string>
+
+    <!-- Step 3 - explanation style -->
+    <string name="setup_style_section_title">AI Response &amp; Explanation Style</string>
+    <string name="setup_style_description">AI will guide you and analyze mistakes matching your preferred learning style.</string>
+    <string name="setup_style_recommended">Recommended</string>
+    <string name="setup_style_summary_title">Your learning setup</string>
+    <string name="setup_style_summary_level">Education level</string>
+    <string name="setup_style_summary_subjects">Target subjects</string>
+    <string name="setup_style_summary_none">Not selected yet</string>
+
+    <!-- ============ Shared actions ============ -->
+    <string name="setup_continue">Continue</string>
+    <string name="setup_continue_to_dashboard">Continue to Dashboard</string>
+    <string name="setup_change_anytime">You can change these preferences anytime in Settings</string>
+</resources>
