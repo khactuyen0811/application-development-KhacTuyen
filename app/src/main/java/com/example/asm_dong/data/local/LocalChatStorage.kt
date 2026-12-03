@@ -7,30 +7,49 @@ import com.google.gson.reflect.TypeToken
 import java.io.File
 
 /**
- * Local JSON file storage for AI chat messages. Persists conversation threads
- * directly to device internal storage (`chat_history.json`).
+ * Chat session data representing a separate chat thread history.
+ */
+data class ChatSession(
+    val id: String,
+    val title: String,
+    val updatedAt: Long,
+    val messages: List<ChatMessage>
+)
+
+/**
+ * Local JSON file storage for AI chat sessions and message history.
  */
 object LocalChatStorage {
-    private const val FILE_NAME = "chat_history.json"
+    private const val FILE_NAME = "chat_sessions.json"
     private lateinit var file: File
 
     fun init(context: Context) {
         file = File(context.applicationContext.filesDir, FILE_NAME)
     }
 
-    fun saveMessages(messages: List<ChatMessage>) {
+    fun saveSessions(sessions: List<ChatSession>) {
         runCatching {
-            val json = ApiClient.gson.toJson(messages)
+            val json = ApiClient.gson.toJson(sessions)
             file.writeText(json)
         }
     }
 
-    fun loadMessages(): List<ChatMessage>? {
+    fun loadSessions(): List<ChatSession> {
         return runCatching {
-            if (!file.exists()) return null
+            if (!file.exists()) return emptyList()
             val json = file.readText()
-            val type = object : TypeToken<List<ChatMessage>>() {}.type
-            ApiClient.gson.fromJson<List<ChatMessage>>(json, type)
-        }.getOrNull()
+            val type = object : TypeToken<List<ChatSession>>() {}.type
+            ApiClient.gson.fromJson<List<ChatSession>>(json, type) ?: emptyList()
+        }.getOrNull() ?: emptyList()
+    }
+
+    @Deprecated("Legacy method")
+    fun saveMessages(messages: List<ChatMessage>) {
+        // no-op for backward compatibility
+    }
+
+    @Deprecated("Legacy method")
+    fun loadMessages(): List<ChatMessage>? {
+        return null
     }
 }

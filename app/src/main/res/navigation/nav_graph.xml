@@ -37,6 +37,11 @@
         android:name="com.example.asm_dong.presentation.auth.register.RegisterFragment"
         android:label="Register">
         <action
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/root_nav"
+            app:popUpToInclusive="true" />
+        <action
             android:id="@+id/action_register_to_twoFactor"
             app:destination="@id/twoFactorFragment"
             app:popUpTo="@id/root_nav"
@@ -52,6 +57,11 @@
         android:id="@+id/loginFragment"
         android:name="com.example.asm_dong.presentation.auth.login.LoginFragment"
         android:label="Login">
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/root_nav"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_login_to_twoFactor"
             app:destination="@id/twoFactorFragment"
