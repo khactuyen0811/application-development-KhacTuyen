@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.asm_dong.di.ServiceLocator
 import com.example.asm_dong.domain.model.User
 import com.example.asm_dong.domain.repository.GamificationRepository
+import com.example.asm_dong.domain.repository.ProgressRepository
 import com.example.asm_dong.domain.repository.UserRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +32,8 @@ data class ProfileUiState(
  */
 class ProfileViewModel(
     private val userRepository: UserRepository,
-    private val gamificationRepository: GamificationRepository
+    private val gamificationRepository: GamificationRepository,
+    private val progressRepository: ProgressRepository
 ) : ViewModel() {
 
     private val _content = MutableStateFlow(ProfileUiState())
@@ -55,16 +57,36 @@ class ProfileViewModel(
             try {
                 val user = userRepository.getUser()
                 val badges = gamificationRepository.getBadges()
+                val stats = progressRepository.getDashboardStats()
                 _content.value = ProfileUiState(
                     user = user,
                     unlockedBadges = badges.count { it.unlocked },
                     totalBadges = badges.size,
-                    questionsAsked = QUESTIONS_ASKED,
-                    accuracyPercent = ACCURACY_PERCENT,
+                    questionsAsked = stats.questionsAsked,
+                    accuracyPercent = stats.quizAccuracyPercent,
                     tierName = tierFor(user.level)
                 )
             } catch (error: Exception) {
                 _errorMessage.value = error.message ?: "Unable to load profile"
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    /** Updates the current user's display name. */
+    fun updateName(name: String) {
+        val trimmed = name.trim()
+        if (trimmed.isBlank()) return
+        _isLoading.value = true
+        _errorMessage.value = null
+        viewModelScope.launch {
+            try {
+                val current = userRepository.getUser()
+                userRepository.updateUser(current.copy(name = trimmed))
+                load()
+            } catch (error: Exception) {
+                _errorMessage.value = error.message ?: "Unable to update name"
             } finally {
                 _isLoading.value = false
             }
@@ -79,15 +101,13 @@ class ProfileViewModel(
     }
 
     companion object {
-        private const val QUESTIONS_ASKED = 42
-        private const val ACCURACY_PERCENT = 78
-
         /** Factory bound to the manual service locator. */
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 ProfileViewModel(
                     userRepository = ServiceLocator.userRepository,
-                    gamificationRepository = ServiceLocator.gamificationRepository
+                    gamificationRepository = ServiceLocator.gamificationRepository,
+                    progressRepository = ServiceLocator.progressRepository
                 )
             }
         }

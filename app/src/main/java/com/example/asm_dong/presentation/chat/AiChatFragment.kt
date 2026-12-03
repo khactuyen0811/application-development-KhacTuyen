@@ -30,7 +30,9 @@ class AiChatFragment : Fragment() {
 
     private val viewModel: AiChatViewModel by viewModels()
 
-    private lateinit var adapter: ChatAdapter
+    private var adapter: ChatAdapter? = null
+
+    private var lastMessageCount = 0
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -45,9 +47,10 @@ class AiChatFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = ChatAdapter(onSuggestionClicked = ::onSuggestionClicked)
+        val chatAdapter = ChatAdapter(onSuggestionClicked = ::onSuggestionClicked)
+        adapter = chatAdapter
         binding?.recyclerMessages?.layoutManager = LinearLayoutManager(requireContext())
-        binding?.recyclerMessages?.adapter = adapter
+        binding?.recyclerMessages?.adapter = chatAdapter
 
         binding?.buttonBack?.setOnClickListener { findNavController().navigateUp() }
         binding?.buttonSend?.setOnClickListener { sendCurrentInput() }
@@ -66,9 +69,12 @@ class AiChatFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.messages.collect { messages ->
-                        adapter.submitList(buildRows(messages))
-                        if (messages.isNotEmpty()) {
-                            binding?.recyclerMessages?.scrollToPosition(messages.size)
+                        adapter?.submitList(buildRows(messages))
+                        if (messages.size > lastMessageCount) {
+                            lastMessageCount = messages.size
+                            if (messages.isNotEmpty()) {
+                                binding?.recyclerMessages?.smoothScrollToPosition(messages.size - 1)
+                            }
                         }
                     }
                 }
@@ -80,9 +86,8 @@ class AiChatFragment : Fragment() {
                 }
                 launch {
                     viewModel.error.collect { error ->
-                        if (error != null) {
-                            Snackbar.make(requireView(), R.string.core_chat_error, Snackbar.LENGTH_LONG)
-                                .show()
+                        if (!error.isNullOrBlank()) {
+                            Snackbar.make(requireView(), error, Snackbar.LENGTH_LONG).show()
                             viewModel.clearError()
                         }
                     }
@@ -124,7 +129,8 @@ class AiChatFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        binding?.recyclerMessages?.adapter = null
+        _binding?.recyclerMessages?.adapter = null
+        adapter = null
         _binding = null
     }
 }

@@ -52,6 +52,7 @@ class MockQuizRepository : QuizRepository {
         val result = QuizResult(
             correctCount = correct,
             totalQuestions = quiz.questions.size,
+            subjectName = quiz.subjectName,
             accuracyPercent = if (quiz.questions.isEmpty()) 0 else correct * 100 / quiz.questions.size,
             timeSpentSeconds = 522,
             xpEarned = quiz.xpReward,

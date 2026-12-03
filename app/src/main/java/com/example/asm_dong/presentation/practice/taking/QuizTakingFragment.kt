@@ -30,6 +30,7 @@ class QuizTakingFragment : Fragment() {
 
     private lateinit var optionAdapter: QuizOptionAdapter
     private val segmentViews = mutableListOf<View>()
+    private var hasNavigated = false
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -42,6 +43,7 @@ class QuizTakingFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        hasNavigated = false
 
         setupList()
         setupActions()
@@ -79,14 +81,19 @@ class QuizTakingFragment : Fragment() {
                 launch {
                     viewModel.quiz.collect { quiz ->
                         if (quiz != null) {
-                            binding.txtLevel.text =
-                                getString(R.string.practice_quiz_level, com.example.asm_dong.data.mock.MockData.currentUser.level)
                             binding.txtXp.text =
                                 getString(R.string.practice_quiz_xp, quiz.xpReward)
                             binding.txtSubject.text = quiz.subjectName
                             binding.txtMetaSubject.text = quiz.subjectName
                             buildSegments(quiz.questions.size)
                             renderQuestion()
+                        }
+                    }
+                }
+                launch {
+                    viewModel.level.collect { level ->
+                        if (level != null) {
+                            binding.txtLevel.text = getString(R.string.practice_quiz_level, level)
                         }
                     }
                 }
@@ -118,7 +125,10 @@ class QuizTakingFragment : Fragment() {
                 }
                 launch {
                     viewModel.result.collect {
-                        findNavController().navigate(R.id.action_quizTaking_to_quizResult)
+                        if (!hasNavigated) {
+                            hasNavigated = true
+                            findNavController().navigate(R.id.action_quizTaking_to_quizResult)
+                        }
                     }
                 }
             }
@@ -196,6 +206,7 @@ class QuizTakingFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         binding.rvOptions.adapter = null
+        segmentViews.clear()
         _binding = null
     }
 }

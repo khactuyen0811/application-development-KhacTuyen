@@ -4,6 +4,9 @@
     android:id="@+id/nav_auth"
     app:startDestination="@id/splashFragment">
 
+    <include app:graph="@navigation/nav_setup" />
+    <include app:graph="@navigation/nav_core" />
+
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.example.asm_dong.presentation.auth.splash.SplashFragment"
@@ -40,8 +43,10 @@
         android:name="com.example.asm_dong.presentation.auth.register.RegisterFragment"
         android:label="Register">
         <action
-            android:id="@+id/action_register_to_twoFactor"
-            app:destination="@id/twoFactorFragment" />
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_auth"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_register_to_login"
             app:destination="@id/loginFragment" />
@@ -52,8 +57,10 @@
         android:name="com.example.asm_dong.presentation.auth.login.LoginFragment"
         android:label="Login">
         <action
-            android:id="@+id/action_login_to_twoFactor"
-            app:destination="@id/twoFactorFragment" />
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_auth"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_login_to_register"
             app:destination="@id/registerFragment" />

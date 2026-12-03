@@ -2,7 +2,6 @@ package com.example.asm_dong.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.asm_dong.data.mock.MockData
 import com.example.asm_dong.di.ServiceLocator
 import com.example.asm_dong.domain.model.DashboardStats
 import com.example.asm_dong.domain.model.User
@@ -27,7 +26,7 @@ data class HomeUiData(
 enum class Greeting { MORNING, AFTERNOON, EVENING }
 
 /**
- * ViewModel of the Home dashboard. Loads the mock user profile together with the
+ * ViewModel of the Home dashboard. Loads the signed-in user profile together with the
  * dashboard statistics exposed by [com.example.asm_dong.domain.repository.ProgressRepository].
  */
 class HomeViewModel : ViewModel() {
@@ -46,7 +45,7 @@ class HomeViewModel : ViewModel() {
             runCatching {
                 val stats = ServiceLocator.progressRepository.getDashboardStats()
                 HomeUiData(
-                    user = MockData.currentUser,
+                    user = ServiceLocator.userRepository.getUser(),
                     stats = stats,
                     greeting = greetingForNow()
                 )

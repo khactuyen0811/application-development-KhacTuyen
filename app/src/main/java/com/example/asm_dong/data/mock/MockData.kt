@@ -145,6 +145,7 @@ object MockData {
     val sampleQuizResult: QuizResult = QuizResult(
         correctCount = 4,
         totalQuestions = 5,
+        subjectName = "Math",
         accuracyPercent = 80,
         timeSpentSeconds = 522,
         xpEarned = 45,

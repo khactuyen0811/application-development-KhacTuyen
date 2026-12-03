@@ -12,7 +12,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.asm_dong.R
+import com.example.asm_dong.databinding.DialogEditNameBinding
 import com.example.asm_dong.databinding.FragmentProfileBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
@@ -48,6 +50,10 @@ class ProfileFragment : Fragment() {
         binding.rowSettings.setOnClickListener {
             findNavController().navigate(R.id.action_profile_to_settings)
         }
+        binding.rowPersonalization.setOnClickListener {
+            findNavController().navigate(R.id.action_profile_to_personalization)
+        }
+        binding.profileName.setOnClickListener { showEditNameDialog() }
         binding.upgradeButton.setOnClickListener {
             Snackbar.make(binding.root, R.string.gami_profile_pro_trial, Snackbar.LENGTH_SHORT).show()
         }
@@ -71,6 +77,34 @@ class ProfileFragment : Fragment() {
                 }
             }
         }
+    }
+
+    private fun showEditNameDialog() {
+        val dialogBinding = DialogEditNameBinding.inflate(layoutInflater)
+        dialogBinding.nameInput.setText(viewModel.content.value.user?.name.orEmpty())
+        dialogBinding.nameInput.setSelection(dialogBinding.nameInput.text?.length ?: 0)
+
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.gami_profile_edit_name_title)
+            .setView(dialogBinding.root)
+            .setNegativeButton(R.string.common_cancel, null)
+            .setPositiveButton(R.string.common_save, null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val text = dialogBinding.nameInput.text?.toString().orEmpty()
+                if (text.isBlank()) {
+                    dialogBinding.nameLayout.error =
+                        getString(R.string.gami_profile_edit_name_empty)
+                    return@setOnClickListener
+                }
+                dialogBinding.nameLayout.error = null
+                viewModel.updateName(text)
+                dialog.dismiss()
+            }
+        }
+        dialog.show()
     }
 
     private fun render(data: ProfileUiState) {

@@ -75,6 +75,11 @@
     <string name="gami_profile_row_leaderboard">Leaderboard</string>
     <string name="gami_profile_row_settings">Settings</string>
     <string name="gami_profile_row_settings_sub">Notifications, appearance, account</string>
+    <string name="gami_profile_row_personalization">Personalization</string>
+    <string name="gami_profile_row_personalization_sub">Education level, subjects &amp; AI style</string>
+    <string name="gami_profile_edit_name_title">Edit name</string>
+    <string name="gami_profile_edit_name_hint">Your name</string>
+    <string name="gami_profile_edit_name_empty">Name cannot be empty</string>
     <string name="gami_profile_achievements_sub">%1$d unlocked of %2$d badges</string>
     <string name="gami_profile_new_badge">New</string>
 

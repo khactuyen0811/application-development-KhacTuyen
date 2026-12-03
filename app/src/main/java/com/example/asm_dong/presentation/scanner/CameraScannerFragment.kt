@@ -1,11 +1,14 @@
 package com.example.asm_dong.presentation.scanner
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -31,6 +34,19 @@ class CameraScannerFragment : Fragment() {
 
     private val viewModel: CameraScannerViewModel by viewModels()
 
+    private var subjectSheet: BottomSheetDialog? = null
+    private var hasNavigated = false
+
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (!granted) {
+            view?.let {
+                Snackbar.make(it, R.string.core_scanner_permission_denied, Snackbar.LENGTH_LONG).show()
+            }
+        }
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -43,6 +59,7 @@ class CameraScannerFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        hasNavigated = false
 
         binding?.buttonClose?.setOnClickListener { findNavController().navigateUp() }
         binding?.buttonGrid?.setOnClickListener { viewModel.toggleGrid() }
@@ -60,6 +77,14 @@ class CameraScannerFragment : Fragment() {
         binding?.modeSingle?.setOnClickListener { viewModel.selectMode(ScanMode.SINGLE) }
         binding?.modeMulti?.setOnClickListener { viewModel.selectMode(ScanMode.MULTI) }
         binding?.modePage?.setOnClickListener { viewModel.selectMode(ScanMode.PAGE) }
+
+        if (ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.CAMERA
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
 
         observeState()
     }
@@ -127,15 +152,20 @@ class CameraScannerFragment : Fragment() {
         }
 
         dialog.setContentView(container)
+        subjectSheet = dialog
         dialog.show()
     }
 
     private fun capture() {
+        if (!isAdded || hasNavigated) return
+        hasNavigated = true
         viewModel.startAnalysis()
         findNavController().navigate(R.id.action_cameraScanner_to_scanPreview)
     }
 
     override fun onDestroyView() {
+        subjectSheet?.dismiss()
+        subjectSheet = null
         super.onDestroyView()
         _binding = null
     }

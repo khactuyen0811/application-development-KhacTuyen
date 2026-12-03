@@ -11,6 +11,7 @@ data class QuestionFeedback(
 data class QuizResult(
     val correctCount: Int,
     val totalQuestions: Int,
+    val subjectName: String,
     val accuracyPercent: Int,
     val timeSpentSeconds: Int,
     val xpEarned: Int,

@@ -71,14 +71,10 @@ class RegisterViewModel : ViewModel() {
         termsAccepted: Boolean
     ): RegisterFormErrors = RegisterFormErrors(
         nameError = if (name.isBlank()) R.string.auth_error_name_required else null,
-        emailError = when {
-            email.isBlank() -> R.string.auth_error_email_required
-            !EMAIL_PATTERN.matches(email.trim()) -> R.string.auth_error_email_invalid
-            else -> null
-        },
+        emailError = if (email.isBlank()) R.string.auth_error_email_required else null,
         passwordError = when {
             password.isBlank() -> R.string.auth_error_password_required
-            password.length < MIN_PASSWORD_LENGTH -> R.string.auth_error_password_short
+            password.length < 3 -> R.string.auth_error_password_short
             else -> null
         },
         confirmError = when {
@@ -91,13 +87,10 @@ class RegisterViewModel : ViewModel() {
 
     companion object {
         /** Minimum accepted password length. */
-        const val MIN_PASSWORD_LENGTH = 8
+        const val MIN_PASSWORD_LENGTH = 3
 
         /** Generic message used when the repository fails without a message. */
         const val REGISTRATION_FAILED = "Registration failed. Please try again."
-
-        /** Simple but practical email validation pattern. */
-        val EMAIL_PATTERN = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
 
         /** Placeholder user used before the first submission. */
         val EMPTY_USER = User(

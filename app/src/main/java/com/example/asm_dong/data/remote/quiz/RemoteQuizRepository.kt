@@ -79,16 +79,18 @@ class RemoteQuizRepository : QuizRepository {
                 )
             }
         )
-        val quizId = quiz?.id
+        val activeQuiz = quiz
             ?: throw Exception("No quiz is loaded. Generate a quiz before submitting it.")
+        val quizId = activeQuiz.id
         val response = api.submitAttempt(quizId, request).unwrap()
         val result = QuizResult(
             correctCount = response.score,
             totalQuestions = response.totalQuestions,
+            subjectName = activeQuiz.subjectName,
             accuracyPercent = response.accuracy,
             timeSpentSeconds = elapsedSeconds(),
             xpEarned = response.xpEarned,
-            currentStreakDays = 0,
+            currentStreakDays = response.streak,
             breakdown = response.feedback.map { feedback ->
                 QuestionFeedback(
                     index = feedback.questionIndex,

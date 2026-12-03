@@ -55,7 +55,7 @@ class ScanPreviewFragment : Fragment() {
         }
         binding?.buttonRetake?.setOnClickListener { findNavController().navigateUp() }
         binding?.buttonAskFollowUp?.setOnClickListener {
-            findNavController().navigate(R.id.aiChatFragment)
+            findNavController().navigate(R.id.action_scanPreview_to_aiChat)
         }
         binding?.buttonPractice?.setOnClickListener {
             findNavController().navigate(R.id.action_scanPreview_to_practiceGenerator)

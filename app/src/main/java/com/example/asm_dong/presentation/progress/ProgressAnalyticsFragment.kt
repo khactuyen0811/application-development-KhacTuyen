@@ -65,6 +65,16 @@ class ProgressAnalyticsFragment : Fragment() {
                         }
                     }
                 }
+                launch {
+                    viewModel.currentUser.collect { user ->
+                        if (user != null) {
+                            binding.chipStreak.text = getString(
+                                R.string.practice_progress_streak,
+                                user.streakDays
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -73,11 +83,6 @@ class ProgressAnalyticsFragment : Fragment() {
         binding.segWeek.setOnClickListener { viewModel.selectPeriod(AnalyticsPeriod.WEEK) }
         binding.segMonth.setOnClickListener { viewModel.selectPeriod(AnalyticsPeriod.MONTH) }
         binding.segYear.setOnClickListener { viewModel.selectPeriod(AnalyticsPeriod.YEAR) }
-
-        binding.chipStreak.text = getString(
-            R.string.practice_progress_streak,
-            viewModel.currentUser.streakDays
-        )
 
         renderPeriod(AnalyticsPeriod.WEEK)
     }

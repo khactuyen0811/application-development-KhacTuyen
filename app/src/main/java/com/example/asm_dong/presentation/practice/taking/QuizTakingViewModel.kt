@@ -46,10 +46,21 @@ class QuizTakingViewModel : ViewModel() {
     private val _result = MutableSharedFlow<QuizResult>(extraBufferCapacity = 1)
     val result = _result.asSharedFlow()
 
+    private val _level = MutableStateFlow<Int?>(null)
+    val level = _level.asStateFlow()
+
     private var timerJob: Job? = null
 
     init {
         loadQuiz()
+        loadUserLevel()
+    }
+
+    private fun loadUserLevel() {
+        viewModelScope.launch {
+            runCatching { ServiceLocator.userRepository.getUser().level }
+                .onSuccess { _level.value = it }
+        }
     }
 
     /**

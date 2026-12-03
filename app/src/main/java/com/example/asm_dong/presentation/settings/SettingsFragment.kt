@@ -112,7 +112,7 @@ class SettingsFragment : Fragment() {
                 ).show()
             }
             is SettingsEvent.LoggedOut -> {
-                findNavController().navigate(R.id.action_settings_to_login)
+                findNavController().navigate(R.id.action_settings_to_splash)
             }
         }
     }

@@ -56,24 +56,13 @@ class LoginViewModel : ViewModel() {
     }
 
     private fun validate(email: String, password: String): LoginFormErrors = LoginFormErrors(
-        emailError = when {
-            email.isBlank() -> R.string.auth_error_email_required
-            !EMAIL_PATTERN.matches(email.trim()) -> R.string.auth_error_email_invalid
-            else -> null
-        },
-        passwordError = if (password.isBlank()) {
-            R.string.auth_error_password_required
-        } else {
-            null
-        }
+        emailError = if (email.isBlank()) R.string.auth_error_email_required else null,
+        passwordError = if (password.isBlank()) R.string.auth_error_password_required else null
     )
 
     companion object {
         /** Generic message used when the repository fails without a message. */
         const val LOGIN_FAILED = "Sign in failed. Please try again."
-
-        /** Simple but practical email validation pattern. */
-        val EMAIL_PATTERN = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
 
         /** Placeholder user used before the first submission. */
         val EMPTY_USER = User(

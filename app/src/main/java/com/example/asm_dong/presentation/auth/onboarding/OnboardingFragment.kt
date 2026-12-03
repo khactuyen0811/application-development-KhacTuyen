@@ -29,7 +29,7 @@ class OnboardingFragment : Fragment() {
 
     private val viewModel: OnboardingViewModel by viewModels()
 
-    private lateinit var adapter: OnboardingAdapter
+    private var adapter: OnboardingAdapter? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -141,6 +141,7 @@ class OnboardingFragment : Fragment() {
 
     override fun onDestroyView() {
         binding?.pager?.let { it.adapter = null }
+        adapter = null
         _binding = null
         super.onDestroyView()
     }

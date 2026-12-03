@@ -50,6 +50,7 @@
 
     <!-- ================= Camera Scanner ================= -->
     <string name="core_scanner_close">Exit scanner</string>
+    <string name="core_scanner_permission_denied">Camera permission is required to scan. You can still use the simulated shutter.</string>
     <string name="core_scanner_subject_math">Math (Calculus)</string>
     <string name="core_scanner_subject_physics">Physics</string>
     <string name="core_scanner_subject_chemistry">Chemistry</string>

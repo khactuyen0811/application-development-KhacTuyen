@@ -201,15 +201,23 @@ class TwoFactorFragment : Fragment() {
                 launch {
                     viewModel.events.collect { event ->
                         when (event) {
-                            TwoFactorEvent.Verified -> findNavController().navigate(
-                                R.id.action_twoFactor_to_personalizationEducation
-                            )
+                            TwoFactorEvent.Verified -> {
+                                val action = if (isRegisterFlow()) {
+                                    R.id.action_twoFactor_to_personalizationEducation
+                                } else {
+                                    R.id.action_twoFactor_to_home
+                                }
+                                findNavController().navigate(action)
+                            }
                         }
                     }
                 }
             }
         }
     }
+
+    private fun isRegisterFlow(): Boolean =
+        arguments?.getString(TwoFactorAuthMode.ARG) == TwoFactorAuthMode.REGISTER
 
     private fun renderVerifyState(state: UiState<Unit>) {
         val current = _binding ?: return
@@ -250,4 +258,11 @@ class TwoFactorFragment : Fragment() {
         val manager = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
         manager?.hideSoftInputFromWindow(current.root.windowToken, 0)
     }
+}
+
+/** Navigation argument used to distinguish the login and registration OTP flows. */
+object TwoFactorAuthMode {
+    const val ARG = "authMode"
+    const val LOGIN = "login"
+    const val REGISTER = "register"
 }

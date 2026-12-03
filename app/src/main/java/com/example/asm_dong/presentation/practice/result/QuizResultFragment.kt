@@ -13,6 +13,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.asm_dong.R
 import com.example.asm_dong.databinding.FragmentQuizResultBinding
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
 /**
@@ -46,7 +47,16 @@ class QuizResultFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.result.collect { result -> result?.let { render(it) } }
+                launch {
+                    viewModel.result.collect { result -> result?.let { render(it) } }
+                }
+                launch {
+                    viewModel.errorMessage.collect { message ->
+                        if (message != null) {
+                            Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG).show()
+                        }
+                    }
+                }
             }
         }
     }
@@ -80,9 +90,11 @@ class QuizResultFragment : Fragment() {
         binding.txtBreakdownTotal.text =
             getString(R.string.practice_result_total_questions, result.totalQuestions)
 
+        val subject = result.subjectName.ifBlank { "Practice" }
+            .replaceFirstChar { it.uppercase() }
         binding.txtCompletedBadge.text = getString(
             R.string.practice_result_badge,
-            com.example.asm_dong.data.mock.MockData.currentUser.subjects.firstOrNull()?.replaceFirstChar { it.uppercase() } ?: "Practice",
+            subject,
             "01"
         )
 

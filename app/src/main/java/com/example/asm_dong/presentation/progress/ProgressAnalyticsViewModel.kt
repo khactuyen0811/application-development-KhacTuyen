@@ -2,7 +2,6 @@ package com.example.asm_dong.presentation.progress
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.asm_dong.data.mock.MockData
 import com.example.asm_dong.di.ServiceLocator
 import com.example.asm_dong.domain.model.ProgressStats
 import com.example.asm_dong.domain.model.SubjectShare
@@ -46,9 +45,11 @@ data class AnalyticsSummary(
 class ProgressAnalyticsViewModel : ViewModel() {
 
     private val progressRepository = ServiceLocator.progressRepository
+    private val userRepository = ServiceLocator.userRepository
 
     /** Signed-in learner, used for the streak and level chips. */
-    val currentUser: User = MockData.currentUser
+    private val _currentUser = MutableStateFlow<User?>(null)
+    val currentUser = _currentUser.asStateFlow()
 
     private val _stats = MutableStateFlow<ProgressStats?>(null)
     val stats = _stats.asStateFlow()
@@ -71,6 +72,7 @@ class ProgressAnalyticsViewModel : ViewModel() {
             val loaded = progressRepository.getProgressStats()
             _stats.value = loaded
             _summary.value = buildSummary(loaded, _period.value)
+            runCatching { userRepository.getUser() }.onSuccess { _currentUser.value = it }
         }
     }
 
@@ -150,8 +152,8 @@ class ProgressAnalyticsViewModel : ViewModel() {
             goalMinutes = goalMinutes,
             goalPercent = goalPercent,
             totalHours = totalMinutes / 60f,
-            trendPercent = 18,
-            deltaHours = 2.3f,
+            trendPercent = 0,
+            deltaHours = 0f,
             peakLabel = peak?.label ?: "-",
             peakMinutes = peak?.value?.toInt() ?: 0,
             averageHoursPerDay = averageHours

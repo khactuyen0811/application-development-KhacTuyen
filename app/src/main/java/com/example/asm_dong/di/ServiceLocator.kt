@@ -29,10 +29,12 @@ import com.example.asm_dong.domain.repository.UserRepository
 object ServiceLocator {
 
     @Volatile
-    var useMocks: Boolean = false
+    var useMocks: Boolean = true
 
     fun init(context: Context) {
         ApiClient.init(context)
+        com.example.asm_dong.data.local.LocalChatStorage.init(context)
+        com.example.asm_dong.data.local.LocalUserStorage.init(context)
     }
 
     val authRepository: AuthRepository by lazy {

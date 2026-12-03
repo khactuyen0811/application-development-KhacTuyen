@@ -85,7 +85,8 @@
         android:clipToPadding="false"
         android:paddingTop="@dimen/space_sm"
         android:paddingBottom="@dimen/space_sm"
-        android:scrollbars="none"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false"
         tools:listitem="@layout/item_chat_message" />
 
     <!-- Thinking indicator -->

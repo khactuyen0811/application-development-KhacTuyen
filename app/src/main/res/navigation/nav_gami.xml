@@ -4,6 +4,8 @@
     android:id="@+id/nav_gami"
     app:startDestination="@id/profileFragment">
 
+    <include app:graph="@navigation/nav_auth" />
+
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.asm_dong.presentation.profile.ProfileFragment"

@@ -46,7 +46,8 @@ data class AttemptResponse(
     val totalQuestions: Int = 0,
     val accuracy: Int = 0,
     val feedback: List<AttemptFeedback> = emptyList(),
-    val xpEarned: Int = 0
+    val xpEarned: Int = 0,
+    val streak: Int = 0
 )
 
 /** Per-question grading feedback. */

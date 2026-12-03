@@ -251,8 +251,18 @@ const submitAttempt = asyncHandler(async (req, res) => {
 
   const xpAmount = 15 + (accuracy >= 80 ? 10 : 0);
   let xpEarned = xpAmount;
+  let streak = 0;
   try {
-    await xpService.awardXP(userId, xpAmount, { reason: 'quiz_attempt' });
+    const award = await xpService.awardXP(userId, xpAmount, { reason: 'quiz_attempt' });
+    xpEarned = award && award.xpEarned != null ? award.xpEarned : xpAmount;
+    if (typeof xpService.updateStreak === 'function') {
+      try {
+        const updated = await xpService.updateStreak(award && award.user);
+        streak = (updated && updated.streak) || 0;
+      } catch {
+        streak = 0;
+      }
+    }
   } catch {
     xpEarned = 0;
   }
@@ -268,6 +278,7 @@ const submitAttempt = asyncHandler(async (req, res) => {
       explanation,
     })),
     xpEarned,
+    streak,
   });
 });
 

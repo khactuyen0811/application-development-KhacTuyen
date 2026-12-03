@@ -30,6 +30,8 @@ class PracticeGeneratorFragment : Fragment() {
 
     private val viewModel: PracticeGeneratorViewModel by viewModels()
 
+    private var hasNavigated = false
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -41,6 +43,7 @@ class PracticeGeneratorFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        hasNavigated = false
 
         buildSubjectChips()
         buildTopicChips()
@@ -53,7 +56,7 @@ class PracticeGeneratorFragment : Fragment() {
 
     private fun buildSubjectChips() {
         binding.subjectContainer.removeAllViews()
-        viewModel.subjects.forEach { subject ->
+        viewModel.subjects.value.forEach { subject ->
             val chip = createChip(subject.name)
             chip.setChipIconResource(R.drawable.ic_school)
             chip.setOnClickListener {
@@ -94,7 +97,7 @@ class PracticeGeneratorFragment : Fragment() {
         val selected = viewModel.selectedSubject.value
         for (index in 0 until binding.subjectContainer.childCount) {
             val chip = binding.subjectContainer.getChildAt(index) as? Chip ?: continue
-            val isSelected = chip.text.toString() == selected
+            val isSelected = selected != null && chip.text.toString() == selected
             styleChip(chip, isSelected)
         }
     }
@@ -188,6 +191,9 @@ class PracticeGeneratorFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
+                    viewModel.subjects.collect { buildSubjectChips() }
+                }
+                launch {
                     viewModel.selectedSubject.collect { renderSubjects() }
                 }
                 launch {
@@ -221,7 +227,10 @@ class PracticeGeneratorFragment : Fragment() {
                 }
                 launch {
                     viewModel.generatedQuiz.collect {
-                        findNavController().navigate(R.id.action_practiceGenerator_to_quizTaking)
+                        if (!hasNavigated) {
+                            hasNavigated = true
+                            findNavController().navigate(R.id.action_practiceGenerator_to_quizTaking)
+                        }
                     }
                 }
             }

@@ -2,7 +2,7 @@
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.asm_dong.data.mock.MockData
+import com.example.asm_dong.data.catalog.SubjectCatalog
 import com.example.asm_dong.data.remote.TokenStore
 import com.example.asm_dong.di.ServiceLocator
 import com.example.asm_dong.domain.model.EducationLevel
@@ -32,7 +32,7 @@ class PersonalizationViewModel : ViewModel() {
     val explanationStyle: StateFlow<ExplanationStyle?> = _explanationStyle.asStateFlow()
 
     /** All subjects the student can pick as a target. */
-    val availableSubjects: List<Subject> = MockData.subjects
+    val availableSubjects: List<Subject> = SubjectCatalog.subjects
 
     /** Selects a single education level, replacing any previous choice. */
     fun selectEducationLevel(level: EducationLevel) {

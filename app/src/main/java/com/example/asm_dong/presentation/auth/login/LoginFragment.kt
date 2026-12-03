@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -13,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.asm_dong.R
 import com.example.asm_dong.databinding.FragmentLoginBinding
 import com.example.asm_dong.presentation.common.UiState
+import com.example.asm_dong.presentation.setup.twofactor.TwoFactorAuthMode
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 
@@ -79,7 +81,7 @@ class LoginFragment : Fragment() {
                             setLoading(false)
                             if (state.data.id.isNotEmpty() && !hasNavigated) {
                                 hasNavigated = true
-                                navigateToTwoFactor()
+                                navigateToHome()
                             }
                         }
 
@@ -116,9 +118,9 @@ class LoginFragment : Fragment() {
         Snackbar.make(root, message, Snackbar.LENGTH_SHORT).show()
     }
 
-    private fun navigateToTwoFactor() {
+    private fun navigateToHome() {
         if (!isAdded) return
-        findNavController().navigate(R.id.action_login_to_twoFactor)
+        findNavController().navigate(R.id.action_login_to_home)
     }
 
     override fun onDestroyView() {
